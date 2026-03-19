@@ -1,0 +1,70 @@
+<globals>
+	<api>
+		<!-- Add <enumdefs> here -->
+	</api>
+
+	<consts>
+		<!-- Add <px>, <int>, <color> etc here -->
+		<color name="COLOR_BLUE" value="0x3178C2" />
+		<color name="COLOR_BLUE_DARK" value="0x1F2C3C" />
+		<color name="COLOR_BLUE_LIGHT" value="0x57A7FA" />
+		<color name="COLOR_TEXT_WHITE" value="0xFFFFFF" />
+		<color name="COLOR_TEXT_GREY" value="0x9C9C9C" />
+	</consts>
+
+	<styles>
+		<!-- Add <style> tags here -->
+	</styles>
+
+	<subjects>
+		<!-- Add <int>, <string>, or <float> subjects here -->
+		<int
+			name="subj_toast_distance"
+			value="250"
+			min_value="0"
+			max_value="250"
+			help="The distance value to show in the toast"
+		/>
+	</subjects>
+
+	<images>
+		<!-- Add <file> or <data> tags here -->
+		<data name="img_background" src_path="images/img_background.png" color_format="rgb565" />
+		<data name="img_speed_camera" src_path="images/img_speed_camera.png" color_format="rgb565a8" />
+		<data name="img_speed_bump" src_path="images/img_speed_bump.png" color_format="rgb565a8" />
+		<data name="img_reduced_speed" src_path="images/img_reduced_speed.png" color_format="rgb565a8" />
+		<data name="img_traffic_light" src_path="images/img_traffic_light.png" color_format="rgb565a8" />
+		<data name="img_school_crossing" src_path="images/img_school_crossing.png" color_format="rgb565a8" />
+	</images>
+
+	<fonts>
+		<!-- Add <bin> , <tiny_ttf>, <freetype> tags here -->
+		<bin
+			name="font_inter_medium_23"
+			size="23"
+			bpp="4"
+			as_file="false"
+			range="0x20-0x7F"
+			symbols=""
+			src_path="fonts/Inter_28pt-Medium.ttf"
+		/>
+		<bin
+			name="font_inter_medium_30"
+			size="30"
+			bpp="4"
+			as_file="false"
+			range="0x20-0x7F"
+			symbols=""
+			src_path="fonts/Inter_28pt-Medium.ttf"
+		/>
+		<bin
+			name="font_inter_bold_32"
+			size="32"
+			bpp="4"
+			as_file="false"
+			range="0x20-0x7F"
+			symbols=""
+			src_path="fonts/Inter_28pt-Bold.ttf"
+		/>
+	</fonts>
+</globals>

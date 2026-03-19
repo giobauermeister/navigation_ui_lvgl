@@ -1,0 +1,8 @@
+<component>
+	<styles>
+		<style name="style_container" bg_opa="0" border_width="0" pad_all="0" radius="0" />
+	</styles>
+	<view extends="lv_obj">
+		<style name="style_container" />
+	</view>
+</component>

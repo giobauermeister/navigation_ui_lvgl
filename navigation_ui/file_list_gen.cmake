@@ -1,0 +1,20 @@
+list(
+  APPEND
+  LV_EDITOR_PROJECT_SOURCES
+  ${CMAKE_CURRENT_LIST_DIR}/components/container/container_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/components/row/row_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_inter_bold_32_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_inter_medium_23_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_inter_medium_30_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_background_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_reduced_speed_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_school_crossing_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_speed_bump_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_speed_camera_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_traffic_light_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/navigation_ui_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/navigation_ui.c
+  ${CMAKE_CURRENT_LIST_DIR}/screens/screen_main/screen_main_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/widgets/wd_toast/wd_toast_gen.c
+  ${CMAKE_CURRENT_LIST_DIR}/widgets/wd_toast/wd_toast_xml_parser.c
+  ${CMAKE_CURRENT_LIST_DIR}/widgets/wd_toast/wd_toast.c)

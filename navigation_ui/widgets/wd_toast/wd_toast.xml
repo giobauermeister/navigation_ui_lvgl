@@ -1,0 +1,67 @@
+<widget>
+	<previews>
+		<preview width="380" height="250" />
+	</previews>
+
+	<styles>
+		<style name="style_toast" bg_color="#COLOR_BLUE_DARK" bg_opa="255" radius="48" />
+		<style name="style_main_message_text" text_font="font_inter_bold_32" text_color="#COLOR_TEXT_WHITE" />
+		<style name="style_distance_text" text_font="font_inter_medium_23" text_color="#COLOR_TEXT_GREY" />
+		<style
+			name="style_bar_main"
+			bg_color="#COLOR_BLUE"
+			bg_opa="255"
+			radius="34"
+			text_font="font_inter_medium_30"
+			text_color="#COLOR_TEXT_WHITE"
+		/>
+		<style name="style_bar_indicator" bg_color="#COLOR_BLUE_LIGHT" radius="0" />
+	</styles>
+
+	<api>
+		<enumdef name="toast_type">
+			<enum name="speed_camera" value="0" />
+			<enum name="speed_bumps" />
+			<enum name="reduced_speed" />
+			<enum name="traffic_light" />
+			<enum name="school_crossing" />
+		</enumdef>
+		<element access="set" name="message" help="Sets the message of the toast">
+			<prop name="text" type="string" />
+		</element>
+		<element access="set" name="distance" help="Sets distance shown in toast">
+			<prop name="value" type="int" />
+		</element>
+		<element access="set" name="icon" help="Sets icon shown in toast">
+			<prop name="src" type="image" />
+		</element>
+		<element access="custom" name="trigger" />
+	</api>
+
+	<view width="344" height="202">
+		<container width="100%" height="100%">
+			<style name="style_toast" />
+
+			<lv_image name="obj_toast_icon" src="img_speed_camera" align="top_right" x="-18" y="18" />
+
+			<row space="15" width="content" height="content" x="36" y="18">
+				<lv_label name="lb_toast_message">
+					<style name="style_main_message_text" />
+				</lv_label>
+
+				<lv_label name="lb_toast_distance" bind_text="subj_toast_distance" bind_text-fmt="In %d m">
+					<style name="style_distance_text" />
+				</lv_label>
+			</row>
+
+			<lv_bar name="obj_toast_btn_bar" width="306" height="68" align="bottom_mid" y="-15">
+				<style name="style_bar_main" />
+				<style name="style_bar_indicator" selector="indicator" />
+
+				<lv_label text="Close" align="center" />
+
+				<event_cb callback="on_toast_close_click_cb" trigger="clicked" />
+			</lv_bar>
+		</container>
+	</view>
+</widget>

@@ -1,0 +1,7 @@
+<component>
+	<api>
+		<prop name="space" type="int" default="15" />
+	</api>
+
+	<view extends="container" style_layout="flex" flex_flow="column" style_pad_row="$space" />
+</component>
