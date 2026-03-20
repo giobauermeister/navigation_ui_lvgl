@@ -54,7 +54,15 @@
 				</lv_label>
 			</row>
 
-			<lv_bar name="obj_toast_btn_bar" width="306" height="68" align="bottom_mid" y="-15">
+			<lv_bar
+				name="obj_toast_btn_bar"
+				width="306"
+				height="68"
+				align="bottom_mid"
+				y="-15"
+				min_value="0"
+				max_value="1000"
+			>
 				<style name="style_bar_main" />
 				<style name="style_bar_indicator" selector="indicator" />
 

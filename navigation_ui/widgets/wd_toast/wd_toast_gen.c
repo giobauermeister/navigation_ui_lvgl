@@ -150,6 +150,8 @@ static void wd_toast_constructor(const lv_obj_class_t * class_p, lv_obj_t * obj)
     lv_obj_set_height(obj_toast_btn_bar, 68);
     lv_obj_set_align(obj_toast_btn_bar, LV_ALIGN_BOTTOM_MID);
     lv_obj_set_y(obj_toast_btn_bar, -15);
+    lv_bar_set_min_value(obj_toast_btn_bar, 0);
+    lv_bar_set_max_value(obj_toast_btn_bar, 1000);
     widget->obj_toast_btn_bar = obj_toast_btn_bar;
     lv_obj_add_style(obj_toast_btn_bar, &style_bar_main, 0);
     lv_obj_add_style(obj_toast_btn_bar, &style_bar_indicator, LV_PART_INDICATOR);

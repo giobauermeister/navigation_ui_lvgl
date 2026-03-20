@@ -14,6 +14,7 @@
 #include "custom/custom_preview_includes.h"
 #endif
 
+
 /*********************
  *      DEFINES
  *********************/
@@ -25,6 +26,7 @@
 /**********************
  *  STATIC PROTOTYPES
  **********************/
+static void delete_screen_on_unload_cb(lv_event_t *e);
 
 /**********************
  *  STATIC VARIABLES
@@ -43,6 +45,29 @@ void navigation_ui_init(const char * asset_path)
     navigation_ui_init_gen(asset_path);
 
     /* Add your own custom code here if needed */
+#if defined(LV_EDITOR_PREVIEW)
+    ui_simulator_init();
+#endif
+
+#if !defined(LV_EDITOR_PREVIEW)
+    load_screen(screen_main_create);
+#endif
+}
+
+void load_screen(screen_create_cb_t create_cb)
+{
+    if (create_cb == NULL)
+        return;
+
+    lv_obj_t *new_screen = create_cb();
+    if (new_screen == NULL)
+    {
+        LV_LOG_ERROR("load_screen: create_cb returned NULL");
+        return;
+    }
+
+    lv_obj_add_event_cb(new_screen, delete_screen_on_unload_cb, LV_EVENT_SCREEN_UNLOADED, NULL);
+    lv_screen_load_anim(new_screen, LV_SCREEN_LOAD_ANIM_NONE, 0, 0, false);
 }
 
 void on_screen_main_click_cb(lv_event_t * e)
@@ -58,9 +83,21 @@ void on_screen_main_click_cb(lv_event_t * e)
     };
 
     uint32_t idx = lv_rand(0, (uint32_t)(sizeof(toast_types) / sizeof(toast_types[0]) - 1U));
+    ui_simulated_toast_distance_init();
     wd_toast_trigger_type(toast_types[idx]);
+}
+
+void on_toast_close_click_cb(lv_event_t * e)
+{
+    LV_UNUSED(e);
+    ui_simulated_toast_distance_stop();
 }
 
 /**********************
  *   STATIC FUNCTIONS
  **********************/
+
+static void delete_screen_on_unload_cb(lv_event_t *e)
+{
+    lv_obj_delete(lv_event_get_target_obj(e));
+}

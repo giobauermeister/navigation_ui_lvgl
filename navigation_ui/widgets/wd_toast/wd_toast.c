@@ -14,7 +14,6 @@
  *      DEFINES
  *********************/
 #define WD_TOAST_BAR_UPDATE_INTERVAL_MS     20U
-#define WD_TOAST_BAR_MAX_VALUE              100
 #define WD_TOAST_DEFAULT_TIMEOUT_MS         10000U
 #define WD_TOAST_ENTER_ANIM_DURATION_MS     300U
 #define WD_TOAST_EXIT_ANIM_DURATION_MS      200U
@@ -47,7 +46,6 @@ static void wd_toast_enter_anim_completed_cb(lv_anim_t * anim);
 static void wd_toast_exit_anim_completed_cb(lv_anim_t * anim);
 static void wd_toast_close_btn_cb(lv_event_t * e);
 static void wd_toast_close(wd_toast_t * toast);
-static void wd_toast_set_bar_value(wd_toast_t * toast, int32_t value);
 static void wd_toast_distance_observer_cb(lv_observer_t * observer, lv_subject_t * subject);
 static void wd_toast_apply_distance_layout(wd_toast_t * toast, bool compact);
 static int32_t wd_toast_get_subject_max_int(const lv_subject_t * subject);
@@ -85,7 +83,6 @@ void wd_toast_constructor_hook(lv_obj_t * obj)
     toast->is_closing = 0;
 
     if(toast->obj_toast_btn_bar) {
-        lv_bar_set_range(toast->obj_toast_btn_bar, 0, WD_TOAST_BAR_MAX_VALUE);
         lv_obj_add_event_cb(toast->obj_toast_btn_bar, wd_toast_close_btn_cb, LV_EVENT_CLICKED, obj);
     }
 
@@ -95,7 +92,7 @@ void wd_toast_constructor_hook(lv_obj_t * obj)
     wd_toast_set_message_text(obj, "");
     wd_toast_set_distance_value(obj, toast->distance_value);
     wd_toast_apply_distance_layout(toast, false);
-    wd_toast_set_bar_value(toast, 0);
+    lv_bar_set_value(toast->obj_toast_btn_bar, 0, LV_ANIM_OFF);
     lv_obj_add_flag(obj, LV_OBJ_FLAG_HIDDEN);
 }
 
@@ -160,7 +157,7 @@ void wd_toast_trigger(lv_obj_t * wd_toast)
         toast->visible_y = lv_obj_get_y_aligned(wd_toast);
     }
 
-    wd_toast_set_bar_value(toast, 0);
+    lv_bar_set_value(toast->obj_toast_btn_bar, 0, LV_ANIM_OFF);
     lv_obj_remove_flag(wd_toast, LV_OBJ_FLAG_HIDDEN);
     wd_toast_start_enter_anim(toast);
 }
@@ -196,16 +193,17 @@ static void wd_toast_timer_cb(lv_timer_t * timer)
 {
     wd_toast_t * toast = (wd_toast_t *)timer->user_data;
     if(toast == NULL || !lv_obj_is_valid((lv_obj_t *)toast)) return;
+    int32_t bar_max = lv_bar_get_max_value(toast->obj_toast_btn_bar);
 
     uint32_t elapsed = lv_tick_elaps(toast->started_tick);
     if(elapsed >= toast->timeout_ms) {
-        wd_toast_set_bar_value(toast, WD_TOAST_BAR_MAX_VALUE);
+        lv_bar_set_value(toast->obj_toast_btn_bar, bar_max, LV_ANIM_OFF);
         wd_toast_close(toast);
         return;
     }
 
-    int32_t value = (int32_t)((elapsed * WD_TOAST_BAR_MAX_VALUE + (toast->timeout_ms - 1U)) / toast->timeout_ms);
-    wd_toast_set_bar_value(toast, value);
+    int32_t value = (int32_t)((elapsed * bar_max + (toast->timeout_ms - 1U)) / toast->timeout_ms);
+    lv_bar_set_value(toast->obj_toast_btn_bar, value, LV_ANIM_OFF);
 }
 
 static void wd_toast_timer_stop(wd_toast_t * toast)
@@ -291,7 +289,7 @@ static void wd_toast_exit_anim_completed_cb(lv_anim_t * anim)
     toast->timeout_started = 0;
     toast->distance_zero_reached = 0;
     wd_toast_apply_distance_layout(toast, false);
-    wd_toast_set_bar_value(toast, 0);
+    lv_bar_set_value(toast->obj_toast_btn_bar, 0, LV_ANIM_OFF);
 
     toast->is_visible = 0;
     toast->is_closing = 0;
@@ -309,20 +307,11 @@ static void wd_toast_close(wd_toast_t * toast)
 
     wd_toast_timer_stop(toast);
     if(!toast->is_visible || toast->is_closing) {
-        wd_toast_set_bar_value(toast, 0);
         return;
     }
 
-    wd_toast_set_bar_value(toast, 0);
     lv_anim_delete((lv_obj_t *)toast, wd_toast_set_y_anim);
     wd_toast_start_exit_anim(toast);
-}
-
-static void wd_toast_set_bar_value(wd_toast_t * toast, int32_t value)
-{
-    if(toast == NULL || toast->obj_toast_btn_bar == NULL) return;
-
-    lv_bar_set_value(toast->obj_toast_btn_bar, value, LV_ANIM_OFF);
 }
 
 static void wd_toast_distance_observer_cb(lv_observer_t * observer, lv_subject_t * subject)

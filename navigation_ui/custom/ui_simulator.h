@@ -31,6 +31,8 @@ extern "C" {
  * GLOBAL PROTOTYPES
  **********************/
 void ui_simulator_init(void);
+void ui_simulated_toast_distance_init(void);
+void ui_simulated_toast_distance_stop(void);
 
 /**********************
  *      MACROS

@@ -22,6 +22,7 @@ extern "C" {
 /**********************
  *      TYPEDEFS
  **********************/
+typedef lv_obj_t *(*screen_create_cb_t)(void);
 
 /**********************
  * GLOBAL VARIABLES
@@ -35,6 +36,8 @@ extern "C" {
  * Initialize the component library
  */
 void navigation_ui_init(const char * asset_path);
+
+void load_screen(screen_create_cb_t create_cb);
 
 /**********************
  *      MACROS
