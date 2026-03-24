@@ -7,6 +7,7 @@
  *********************/
 
 #include "navigation_ui.h"
+#include "custom/ui_simulator.h"
 #include "widgets/wd_toast/wd_toast.h"
 
 #if defined(LV_EDITOR_PREVIEW)
@@ -31,6 +32,7 @@ static void delete_screen_on_unload_cb(lv_event_t *e);
 /**********************
  *  STATIC VARIABLES
  **********************/
+static uint32_t s_next_toast_type_idx = 0;
 
 /**********************
  *      MACROS
@@ -43,6 +45,7 @@ static void delete_screen_on_unload_cb(lv_event_t *e);
 void navigation_ui_init(const char * asset_path)
 {
     navigation_ui_init_gen(asset_path);
+    ui_simulator_init();
 
     /* Add your own custom code here if needed */
 #if defined(LV_EDITOR_PREVIEW)
@@ -81,10 +84,13 @@ void on_screen_main_click_cb(lv_event_t * e)
         TOAST_TYPE_TRAFFIC_LIGHT,
         TOAST_TYPE_SCHOOL_CROSSING
     };
+    const uint32_t toast_type_count = (uint32_t)(sizeof(toast_types) / sizeof(toast_types[0]));
+    toast_type_t toast_type = toast_types[s_next_toast_type_idx];
 
-    uint32_t idx = lv_rand(0, (uint32_t)(sizeof(toast_types) / sizeof(toast_types[0]) - 1U));
+    s_next_toast_type_idx = (s_next_toast_type_idx + 1U) % toast_type_count;
+
     ui_simulated_toast_distance_init();
-    wd_toast_trigger_type(toast_types[idx]);
+    wd_toast_trigger_type(toast_type);
 }
 
 void on_toast_close_click_cb(lv_event_t * e)

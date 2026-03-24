@@ -44,19 +44,19 @@
  * Fonts
  *----------------*/
 
-lv_font_t * font_inter_medium_23;
-extern lv_font_t font_inter_medium_23_data;
-lv_font_t * font_inter_medium_30;
-extern lv_font_t font_inter_medium_30_data;
-lv_font_t * font_inter_bold_32;
-extern lv_font_t font_inter_bold_32_data;
+lv_font_t * font_inter_medium_33;
+extern lv_font_t font_inter_medium_33_data;
+lv_font_t * font_inter_medium_40;
+extern lv_font_t font_inter_medium_40_data;
+lv_font_t * font_inter_bold_42;
+extern lv_font_t font_inter_bold_42_data;
 
 /*----------------
  * Images
  *----------------*/
 
-const void * img_background;
-extern const void * img_background_data;
+const void * img_map;
+extern const void * img_map_data;
 const void * img_speed_camera;
 extern const void * img_speed_camera_data;
 const void * img_speed_bump;
@@ -95,18 +95,18 @@ void navigation_ui_init_gen(const char * asset_path)
      * Fonts
      *----------------*/
 
-    /* get font 'font_inter_medium_23' from a C array */
-    font_inter_medium_23 = &font_inter_medium_23_data;
-    /* get font 'font_inter_medium_30' from a C array */
-    font_inter_medium_30 = &font_inter_medium_30_data;
-    /* get font 'font_inter_bold_32' from a C array */
-    font_inter_bold_32 = &font_inter_bold_32_data;
+    /* get font 'font_inter_medium_33' from a C array */
+    font_inter_medium_33 = &font_inter_medium_33_data;
+    /* get font 'font_inter_medium_40' from a C array */
+    font_inter_medium_40 = &font_inter_medium_40_data;
+    /* get font 'font_inter_bold_42' from a C array */
+    font_inter_bold_42 = &font_inter_bold_42_data;
 
 
     /*----------------
      * Images
      *----------------*/
-    img_background = &img_background_data;
+    img_map = &img_map_data;
     img_speed_camera = &img_speed_camera_data;
     img_speed_bump = &img_speed_bump_data;
     img_reduced_speed = &img_reduced_speed_data;
@@ -120,9 +120,9 @@ void navigation_ui_init_gen(const char * asset_path)
     /*----------------
      * Subjects
      *----------------*/
-    lv_subject_init_int(&subj_toast_distance, 250);
+    lv_subject_init_int(&subj_toast_distance, 360);
     lv_subject_set_min_value_int(&subj_toast_distance, 0);
-    lv_subject_set_max_value_int(&subj_toast_distance, 250);
+    lv_subject_set_max_value_int(&subj_toast_distance, 360);
 
     /*----------------
      * Translations
@@ -133,9 +133,9 @@ void navigation_ui_init_gen(const char * asset_path)
     wd_toast_register();
 
     /* Register fonts */
-    lv_xml_register_font(NULL, "font_inter_medium_23", font_inter_medium_23);
-    lv_xml_register_font(NULL, "font_inter_medium_30", font_inter_medium_30);
-    lv_xml_register_font(NULL, "font_inter_bold_32", font_inter_bold_32);
+    lv_xml_register_font(NULL, "font_inter_medium_33", font_inter_medium_33);
+    lv_xml_register_font(NULL, "font_inter_medium_40", font_inter_medium_40);
+    lv_xml_register_font(NULL, "font_inter_bold_42", font_inter_bold_42);
 
     /* Register subjects */
     lv_xml_register_subject(NULL, "subj_toast_distance", &subj_toast_distance);
@@ -149,7 +149,7 @@ void navigation_ui_init_gen(const char * asset_path)
      * While running in the editor skip this step to update the preview when the XML changes */
 #if LV_USE_XML && !defined(LV_EDITOR_PREVIEW)
     /* Register images */
-    lv_xml_register_image(NULL, "img_background", img_background);
+    lv_xml_register_image(NULL, "img_map", img_map);
     lv_xml_register_image(NULL, "img_speed_camera", img_speed_camera);
     lv_xml_register_image(NULL, "img_speed_bump", img_speed_bump);
     lv_xml_register_image(NULL, "img_reduced_speed", img_reduced_speed);

@@ -1,5 +1,5 @@
 <screen>
-	<view style_bg_image_src="img_background">
+	<view style_bg_image_src="img_map">
 		<!-- <wd_toast align="bottom_left" x="30" y="-15" /> -->
 
 		<event_cb callback="on_screen_main_click_cb" trigger="clicked" />

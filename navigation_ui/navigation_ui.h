@@ -14,6 +14,7 @@ extern "C" {
  *********************/
 
 #include "navigation_ui_gen.h"
+#include "custom/ui_simulator.h"
 
 /*********************
  *      DEFINES

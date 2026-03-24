@@ -44,7 +44,7 @@ lv_obj_t * screen_main_create(void)
 
     lv_obj_t * lv_obj_0 = lv_obj_create(NULL);
     lv_obj_set_name_static(lv_obj_0, "screen_main_#");
-    lv_obj_set_style_bg_image_src(lv_obj_0, img_background, 0);
+    lv_obj_set_style_bg_image_src(lv_obj_0, img_map, 0);
 
     lv_obj_add_event_cb(lv_obj_0, on_screen_main_click_cb, LV_EVENT_CLICKED, NULL);
 

@@ -17,12 +17,13 @@
 #define WD_TOAST_DEFAULT_TIMEOUT_MS         10000U
 #define WD_TOAST_ENTER_ANIM_DURATION_MS     300U
 #define WD_TOAST_EXIT_ANIM_DURATION_MS      200U
-#define WD_TOAST_EXPANDED_HEIGHT            202
-#define WD_TOAST_COMPACT_HEIGHT             160
+#define WD_TOAST_EXPANDED_HEIGHT            265
+#define WD_TOAST_COMPACT_HEIGHT             227
 #define WD_TOAST_OFFSCREEN_MARGIN_Y         24
 #define WD_TOAST_RUNTIME_NAME               "obj_wd_toast_runtime"
 #define WD_TOAST_RUNTIME_VISIBLE_X          30
 #define WD_TOAST_RUNTIME_VISIBLE_Y          (-15)
+#define WD_TOAST_DISTANCE_MAX               360
 
 /**********************
  *      TYPEDEFS
@@ -57,6 +58,7 @@ static wd_toast_preset_t wd_toast_get_preset(toast_type_t toast_type);
 /**********************
  *  STATIC VARIABLES
  **********************/
+static lv_obj_t * s_runtime_toast;
 
 /**********************
  *      MACROS
@@ -173,8 +175,8 @@ void wd_toast_trigger_type(toast_type_t toast_type)
     lv_obj_t * wd_toast = wd_toast_create(lv_layer_top());
     if(wd_toast == NULL) return;
 
-    lv_obj_set_name(wd_toast, WD_TOAST_RUNTIME_NAME);
     lv_obj_align(wd_toast, LV_ALIGN_BOTTOM_LEFT, WD_TOAST_RUNTIME_VISIBLE_X, WD_TOAST_RUNTIME_VISIBLE_Y);
+    s_runtime_toast = wd_toast;
 
     wd_toast_t * toast = (wd_toast_t *)wd_toast;
     toast->auto_delete = 1;
@@ -341,8 +343,7 @@ static void wd_toast_apply_distance_layout(wd_toast_t * toast, bool compact)
 static int32_t wd_toast_get_subject_max_int(const lv_subject_t * subject)
 {
     if(subject == NULL || subject->type != LV_SUBJECT_TYPE_INT) return 0;
-
-    return subject->max_value.num;
+    return WD_TOAST_DISTANCE_MAX;
 }
 
 static void wd_toast_sync_distance_state(wd_toast_t * toast, int32_t distance)
@@ -376,7 +377,12 @@ static void wd_toast_start_timeout_if_ready(wd_toast_t * toast)
 
 static lv_obj_t * wd_toast_find_runtime(void)
 {
-    return lv_obj_find_by_name(lv_layer_top(), WD_TOAST_RUNTIME_NAME);
+    if(s_runtime_toast != NULL && lv_obj_is_valid(s_runtime_toast)) {
+        return s_runtime_toast;
+    }
+
+    s_runtime_toast = NULL;
+    return NULL;
 }
 
 static wd_toast_preset_t wd_toast_get_preset(toast_type_t toast_type)
@@ -384,7 +390,7 @@ static wd_toast_preset_t wd_toast_get_preset(toast_type_t toast_type)
     wd_toast_preset_t preset = {
         .message = "Speed camera",
         .icon = img_speed_camera,
-        .distance = 250
+        .distance = WD_TOAST_DISTANCE_MAX
     };
 
     switch(toast_type) {

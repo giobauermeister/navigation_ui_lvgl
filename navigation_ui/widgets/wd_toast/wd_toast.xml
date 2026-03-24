@@ -1,18 +1,18 @@
 <widget>
 	<previews>
-		<preview width="380" height="250" />
+		<preview width="500" height="300" />
 	</previews>
 
 	<styles>
-		<style name="style_toast" bg_color="#COLOR_BLUE_DARK" bg_opa="255" radius="48" />
-		<style name="style_main_message_text" text_font="font_inter_bold_32" text_color="#COLOR_TEXT_WHITE" />
-		<style name="style_distance_text" text_font="font_inter_medium_23" text_color="#COLOR_TEXT_GREY" />
+		<style name="style_toast" bg_color="#COLOR_BLUE_DARK" bg_opa="255" radius="70" />
+		<style name="style_main_message_text" text_font="font_inter_bold_42" text_color="#COLOR_TEXT_WHITE" />
+		<style name="style_distance_text" text_font="font_inter_medium_33" text_color="#COLOR_TEXT_GREY" />
 		<style
 			name="style_bar_main"
 			bg_color="#COLOR_BLUE"
 			bg_opa="255"
-			radius="34"
-			text_font="font_inter_medium_30"
+			radius="43"
+			text_font="font_inter_medium_40"
 			text_color="#COLOR_TEXT_WHITE"
 		/>
 		<style name="style_bar_indicator" bg_color="#COLOR_BLUE_LIGHT" radius="0" />
@@ -38,14 +38,14 @@
 		<element access="custom" name="trigger" />
 	</api>
 
-	<view width="344" height="202">
+	<view width="450" height="265">
 		<container width="100%" height="100%">
 			<style name="style_toast" />
 
-			<lv_image name="obj_toast_icon" src="img_speed_camera" align="top_right" x="-18" y="18" />
+			<lv_image name="obj_toast_icon" src="img_school_crossing" align="top_right" x="-20" y="24" />
 
-			<row space="15" width="content" height="content" x="36" y="18">
-				<lv_label name="lb_toast_message">
+			<row space="15" width="content" height="content" x="38" y="24">
+				<lv_label name="lb_toast_message" text="School crossing">
 					<style name="style_main_message_text" />
 				</lv_label>
 
@@ -56,10 +56,10 @@
 
 			<lv_bar
 				name="obj_toast_btn_bar"
-				width="306"
-				height="68"
+				width="400"
+				height="87"
 				align="bottom_mid"
-				y="-15"
+				y="-24"
 				min_value="0"
 				max_value="1000"
 			>

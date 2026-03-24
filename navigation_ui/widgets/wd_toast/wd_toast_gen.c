@@ -88,21 +88,21 @@ static void wd_toast_constructor(const lv_obj_class_t * class_p, lv_obj_t * obj)
         lv_style_init(&style_toast);
         lv_style_set_bg_color(&style_toast, COLOR_BLUE_DARK);
         lv_style_set_bg_opa(&style_toast, 255);
-        lv_style_set_radius(&style_toast, 48);
+        lv_style_set_radius(&style_toast, 70);
 
         lv_style_init(&style_main_message_text);
-        lv_style_set_text_font(&style_main_message_text, font_inter_bold_32);
+        lv_style_set_text_font(&style_main_message_text, font_inter_bold_42);
         lv_style_set_text_color(&style_main_message_text, COLOR_TEXT_WHITE);
 
         lv_style_init(&style_distance_text);
-        lv_style_set_text_font(&style_distance_text, font_inter_medium_23);
+        lv_style_set_text_font(&style_distance_text, font_inter_medium_33);
         lv_style_set_text_color(&style_distance_text, COLOR_TEXT_GREY);
 
         lv_style_init(&style_bar_main);
         lv_style_set_bg_color(&style_bar_main, COLOR_BLUE);
         lv_style_set_bg_opa(&style_bar_main, 255);
-        lv_style_set_radius(&style_bar_main, 34);
-        lv_style_set_text_font(&style_bar_main, font_inter_medium_30);
+        lv_style_set_radius(&style_bar_main, 43);
+        lv_style_set_text_font(&style_bar_main, font_inter_medium_40);
         lv_style_set_text_color(&style_bar_main, COLOR_TEXT_WHITE);
 
         lv_style_init(&style_bar_indicator);
@@ -111,8 +111,8 @@ static void wd_toast_constructor(const lv_obj_class_t * class_p, lv_obj_t * obj)
 
         style_inited = true;
     }
-    lv_obj_set_width(obj, 344);
-    lv_obj_set_height(obj, 202);
+    lv_obj_set_width(obj, 450);
+    lv_obj_set_height(obj, 265);
 
     lv_obj_t * container_0 = container_create(obj);
     lv_obj_set_width(container_0, lv_pct(100));
@@ -121,20 +121,21 @@ static void wd_toast_constructor(const lv_obj_class_t * class_p, lv_obj_t * obj)
     lv_obj_add_style(container_0, &style_toast, 0);
     lv_obj_t * obj_toast_icon = lv_image_create(container_0);
     lv_obj_set_name(obj_toast_icon, "obj_toast_icon");
-    lv_image_set_src(obj_toast_icon, img_speed_camera);
+    lv_image_set_src(obj_toast_icon, img_school_crossing);
     lv_obj_set_align(obj_toast_icon, LV_ALIGN_TOP_RIGHT);
-    lv_obj_set_x(obj_toast_icon, -18);
-    lv_obj_set_y(obj_toast_icon, 18);
+    lv_obj_set_x(obj_toast_icon, -20);
+    lv_obj_set_y(obj_toast_icon, 24);
     widget->obj_toast_icon = obj_toast_icon;
     
     lv_obj_t * row_0 = row_create(container_0, 15);
     lv_obj_set_width(row_0, LV_SIZE_CONTENT);
     lv_obj_set_height(row_0, LV_SIZE_CONTENT);
-    lv_obj_set_x(row_0, 36);
-    lv_obj_set_y(row_0, 18);
+    lv_obj_set_x(row_0, 38);
+    lv_obj_set_y(row_0, 24);
     widget->row_0 = row_0;
     lv_obj_t * lb_toast_message = lv_label_create(row_0);
     lv_obj_set_name(lb_toast_message, "lb_toast_message");
+    lv_label_set_text(lb_toast_message, "School crossing");
     widget->lb_toast_message = lb_toast_message;
     lv_obj_add_style(lb_toast_message, &style_main_message_text, 0);
     
@@ -146,10 +147,10 @@ static void wd_toast_constructor(const lv_obj_class_t * class_p, lv_obj_t * obj)
     
     lv_obj_t * obj_toast_btn_bar = lv_bar_create(container_0);
     lv_obj_set_name(obj_toast_btn_bar, "obj_toast_btn_bar");
-    lv_obj_set_width(obj_toast_btn_bar, 306);
-    lv_obj_set_height(obj_toast_btn_bar, 68);
+    lv_obj_set_width(obj_toast_btn_bar, 400);
+    lv_obj_set_height(obj_toast_btn_bar, 87);
     lv_obj_set_align(obj_toast_btn_bar, LV_ALIGN_BOTTOM_MID);
-    lv_obj_set_y(obj_toast_btn_bar, -15);
+    lv_obj_set_y(obj_toast_btn_bar, -24);
     lv_bar_set_min_value(obj_toast_btn_bar, 0);
     lv_bar_set_max_value(obj_toast_btn_bar, 1000);
     widget->obj_toast_btn_bar = obj_toast_btn_bar;

@@ -61,17 +61,17 @@ extern "C" {
  * Fonts
  *----------------*/
 
-extern lv_font_t * font_inter_medium_23;
+extern lv_font_t * font_inter_medium_33;
 
-extern lv_font_t * font_inter_medium_30;
+extern lv_font_t * font_inter_medium_40;
 
-extern lv_font_t * font_inter_bold_32;
+extern lv_font_t * font_inter_bold_42;
 
 /*----------------
  * Images
  *----------------*/
 
-extern const void * img_background;
+extern const void * img_map;
 extern const void * img_speed_camera;
 extern const void * img_speed_bump;
 extern const void * img_reduced_speed;

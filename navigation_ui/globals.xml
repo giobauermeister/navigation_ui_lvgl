@@ -20,28 +20,28 @@
 		<!-- Add <int>, <string>, or <float> subjects here -->
 		<int
 			name="subj_toast_distance"
-			value="250"
+			value="360"
 			min_value="0"
-			max_value="250"
+			max_value="360"
 			help="The distance value to show in the toast"
 		/>
 	</subjects>
 
 	<images>
 		<!-- Add <file> or <data> tags here -->
-		<data name="img_background" src_path="images/img_background.png" color_format="rgb565" />
-		<data name="img_speed_camera" src_path="images/img_speed_camera.png" color_format="rgb565a8" />
-		<data name="img_speed_bump" src_path="images/img_speed_bump.png" color_format="rgb565a8" />
-		<data name="img_reduced_speed" src_path="images/img_reduced_speed.png" color_format="rgb565a8" />
-		<data name="img_traffic_light" src_path="images/img_traffic_light.png" color_format="rgb565a8" />
-		<data name="img_school_crossing" src_path="images/img_school_crossing.png" color_format="rgb565a8" />
+		<data name="img_map" src_path="images/assets/img_map.png" color_format="rgb565" />
+		<data name="img_speed_camera" src_path="images/assets/img_speed_camera.png" color_format="rgb565a8" />
+		<data name="img_speed_bump" src_path="images/assets/img_speed_bump.png" color_format="rgb565a8" />
+		<data name="img_reduced_speed" src_path="images/assets/img_reduced_speed.png" color_format="rgb565a8" />
+		<data name="img_traffic_light" src_path="images/assets/img_traffic_light.png" color_format="rgb565a8" />
+		<data name="img_school_crossing" src_path="images/assets/img_school_crossing.png" color_format="rgb565a8" />
 	</images>
 
 	<fonts>
 		<!-- Add <bin> , <tiny_ttf>, <freetype> tags here -->
 		<bin
-			name="font_inter_medium_23"
-			size="23"
+			name="font_inter_medium_33"
+			size="33"
 			bpp="4"
 			as_file="false"
 			range="0x20-0x7F"
@@ -49,8 +49,8 @@
 			src_path="fonts/Inter_28pt-Medium.ttf"
 		/>
 		<bin
-			name="font_inter_medium_30"
-			size="30"
+			name="font_inter_medium_40"
+			size="40"
 			bpp="4"
 			as_file="false"
 			range="0x20-0x7F"
@@ -58,8 +58,8 @@
 			src_path="fonts/Inter_28pt-Medium.ttf"
 		/>
 		<bin
-			name="font_inter_bold_32"
-			size="32"
+			name="font_inter_bold_42"
+			size="42"
 			bpp="4"
 			as_file="false"
 			range="0x20-0x7F"

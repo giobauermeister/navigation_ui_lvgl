@@ -3,10 +3,10 @@ list(
   LV_EDITOR_PROJECT_SOURCES
   ${CMAKE_CURRENT_LIST_DIR}/components/container/container_gen.c
   ${CMAKE_CURRENT_LIST_DIR}/components/row/row_gen.c
-  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_inter_bold_32_data.c
-  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_inter_medium_23_data.c
-  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_inter_medium_30_data.c
-  ${CMAKE_CURRENT_LIST_DIR}/images/img_background_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_inter_bold_42_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_inter_medium_33_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/fonts/font_inter_medium_40_data.c
+  ${CMAKE_CURRENT_LIST_DIR}/images/img_map_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_reduced_speed_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_school_crossing_data.c
   ${CMAKE_CURRENT_LIST_DIR}/images/img_speed_bump_data.c

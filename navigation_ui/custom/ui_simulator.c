@@ -14,8 +14,8 @@
  *********************/
 
 #define ANIMATE_DISTANCE        1
-#define DISTANCE_ANIM_INTERVAL  1500
-#define DISTANCE_STEP           50
+#define DISTANCE_ANIM_INTERVAL  600
+#define DISTANCE_STEP           20
 
 /**********************
  *      TYPEDEFS
